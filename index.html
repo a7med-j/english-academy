@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديمية Team Together 4</title>
+<meta name="claude:search" content="An Arabic-language English learning academy for school pupils. A pupil signs up with name, age and grade, takes an adaptive placement test across vocabulary, grammar, reading and listening, then gets a dashboard with a levelled course (Pre-A1 to B1), practice lessons for the Team Together 4 school book, and a word bank with flashcards, games, stories and a weekly challenge. Like a Duolingo or British Council style course with XP, streaks and certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, serious academy for children: encouraging, clear, never babyish
+   IDEA: a learner's passport: sign up, get placed, then follow a stamped path of units
+   PICTURE: the working thing itself (the test card, the path of units, the lesson card)
+   COLOUR and TYPE: book purple, leaf green, sun yellow; level colours on the path; Baloo Bhaijaan 2
+   LAYOUT: slim purple app bar, sticky section tabs, one calm column up to 860px */
+:root{color-scheme:light dark;--bg:light-dark(#faf6fb,#1b1020);--card:light-dark(#fff,#2a1a31);--ink:light-dark(#241629,#f4ecf6);--mut:light-dark(#6d5a74,#bfaec6);--pur:#6b2a85;--pur2:light-dark(#efe2f4,#3b2245);--hd:light-dark(#6b2a85,#d6a8e6);--grn:#4fa82a;--grn2:light-dark(#e5f5dc,#20381a);--yel:#ffc928;--red:#d9434f;--red2:light-dark(#fde6e8,#41181d);--line:light-dark(#e6d9ea,#45304e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+.en{direction:ltr;unicode-bidi:isolate}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pur);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;min-height:64px}
+header h1{margin:0;font-size:clamp(20px,4vw,26px);line-height:1.1;font-weight:800;flex:1}
+#me{display:flex;align-items:center;gap:8px;background:#fff2;border:0;color:#fff;border-radius:99px;padding:4px 12px 4px 6px}
+#me .av{font-size:26px;line-height:1}#me small{display:block;font-size:12px;opacity:.85;line-height:1}
+nav{background:var(--card);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav button{flex:none;border-color:transparent;background:transparent;font-weight:600;padding:6px 12px;font-size:15px}
+nav button.on{background:var(--pur);color:#fff}
+body.bare nav,body.bare #me{display:none}
+@media(max-width:420px){header h1 .en{display:none}}
+</style>
+<header><div class="wrap"><h1>أكاديمية <span class="en">Team Together</span></h1><button id="me" aria-label="ملف الطالب"></button></div></header>
+<nav aria-label="الأقسام"><div class="wrap">
+<button data-go="home">🏠 الرئيسية</button><button data-go="course">🚀 الدورة</button><button data-go="cur">📚 منهجي</button><button data-go="words">🧠 بنك الكلمات</button>
+</div></nav>
+
+<style>
+main{padding:20px 0 70px}
+h2{font-size:clamp(26px,4.4vw,34px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin-bottom:14px}
+.card h4{margin:0 0 8px;font-size:19px;color:var(--hd)}
+.rule{background:var(--pur2);border-radius:14px;padding:10px 14px;margin:8px 0}
+.crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ghost{background:transparent}
+.go{background:var(--grn);color:#fff;border-color:var(--grn);font-weight:800;font-size:19px;padding:10px 26px}
+.go:disabled,button:disabled{opacity:.45;cursor:default}
+.rule b,.ex b{unicode-bidi:plaintext}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.note{font-size:14px;color:var(--mut);margin-top:20px}
+.big{font-size:64px;text-align:center;line-height:1.1;margin:0}
+.tip{border-inline-start:4px solid var(--yel);padding:6px 12px;margin:8px 0}
+.field{display:block;margin-bottom:14px;font-weight:600}
+.field input,.field select{display:block;width:100%;font-size:18px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:50px;margin-top:4px;font-weight:400}
+.avs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.avs button{font-size:30px;padding:4px 10px}.avs .on{border-color:var(--grn);background:var(--grn2)}
+.badge{display:inline-block;color:#fff;border-radius:10px;padding:0 10px;font-weight:800;direction:ltr}
+.bar{height:12px;background:var(--pur2);border-radius:99px;overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--grn);border-radius:99px;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.stat b{display:block;font-size:clamp(22px,5vw,32px);line-height:1.15;color:var(--hd)}.stat span{font-size:14px;color:var(--mut)}
+.hero{background:linear-gradient(135deg,var(--pur),#8f3fae);color:#fff;border:0}
+.hero h4{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:14px}
+.tile{display:block;text-align:start;padding:18px;border-radius:22px;width:100%}
+.tile .e{font-size:38px;line-height:1}.tile b{display:block;font-size:21px;margin-top:6px}.tile span{color:var(--mut);font-size:15px}
+.lessons{display:grid;gap:10px}
+.les{display:flex;align-items:center;gap:12px;text-align:start;padding:12px 16px;border-radius:18px;width:100%}
+.les .i{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--pur2);font-weight:800;font-size:20px}
+.les .t{flex:1}.les .t small{display:block;color:var(--mut);font-size:14px}
+.les[aria-disabled=true]{opacity:.5;cursor:default}
+.stars{color:var(--yel);letter-spacing:2px;white-space:nowrap;font-size:20px}.stars i{color:var(--line);font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.chips button{border-radius:99px;padding:6px 14px}.chips .on{background:var(--grn);color:#fff;border-color:var(--grn)}
+</style>
+<main class="wrap" id="app" aria-live="polite"><p>جاري التحميل…</p></main>
+
+<style>
+.q{font-size:clamp(20px,3.4vw,26px);font-weight:600;line-height:1.35;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;padding:12px 16px;font-size:19px;width:100%}
+.opt.sel{border-color:var(--pur);background:var(--pur2)}
+.opt.ok{border-color:var(--grn);background:var(--grn2)}.opt.no{border-color:var(--red);background:var(--red2)}
+.pool,.line{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:58px;padding:8px;border-radius:16px}
+.line{border:2px dashed var(--line);margin-bottom:10px}
+.chip{padding:6px 14px;font-size:18px;border-radius:12px}
+.fb{border-radius:16px;padding:12px 16px;margin-top:14px}.fb.ok{background:var(--grn2)}.fb.no{background:var(--red2)}
+.fb b{display:block;font-size:19px}
+.passage{background:var(--pur2);border-radius:16px;padding:12px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.passage p{margin:0;flex:1;font-size:18px;line-height:1.7}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--pur2);margin-inline-start:6px;vertical-align:middle}
+.tag.rev{background:var(--yel);color:#241629}
+.say{flex:none;width:44px;padding:0;border-radius:50%;background:var(--grn2);border-color:transparent}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.w{display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:start;border-radius:16px}
+.w .e{font-size:30px;line-height:1}.w b{display:block;font-size:18px}.w span{color:var(--mut);font-size:14px}
+.ex{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ex:last-child{border:0}.ex .s{flex:1}.ex small{display:block;color:var(--mut)}
+.typein{width:100%;font-size:24px;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:56px}
+.idk{background:transparent;border-style:dashed;color:var(--mut)}
+.skill{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.skill .bar{margin:0}.skill b{text-align:end;direction:ltr}
+.path{display:grid;gap:14px}
+.unit{border-radius:22px;border:2px solid var(--line);background:var(--card);padding:14px}
+.unit .uh{display:flex;align-items:center;gap:12px}
+.unit .node{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:inset 0 -4px 0 #0003}
+.unit .uh b{display:block;font-size:20px;line-height:1.2}.unit .uh small{color:var(--mut)}
+.unit.lock{opacity:.55}
+.dots{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}
+.dots button{min-height:44px;flex:1 1 70px;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;font-size:13px;border-radius:14px;line-height:1.2}
+.dots button .ic{font-size:20px}
+.dots button.done{background:var(--grn2);border-color:var(--grn)}
+.dots button.now{border-color:var(--pur);background:var(--pur2);font-weight:800}
+.dots button[aria-disabled=true]{opacity:.45;cursor:default}
+.cert{border:4px double var(--yel);text-align:center;background:linear-gradient(var(--card),var(--pur2))}
+.cert h3{font-size:30px;margin:4px 0;color:var(--hd)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs button{min-height:56px}.pairs .done{visibility:hidden}
+.mode{text-align:start;padding:14px;border-radius:20px}.mode b{display:block;font-size:18px}.mode span{color:var(--mut);font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:10px}
+.flash{text-align:center;padding:24px 16px}
+.flash .w1{font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.1}
+.flash .ar{font-size:24px;color:var(--grn);margin-top:8px;font-weight:600}
+.story{font-size:20px;line-height:2;margin:0}
+.tw{min-height:0;padding:0 6px;border-radius:8px;border:0;background:var(--grn2);font-weight:600;line-height:1.5}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+<script src="js/data-curriculum.js"></script>
+<script src="js/data-words.js"></script>
+<script src="js/data-placement.js"></script>
+<script src="js/data-course.js"></script>
+<script src="js/data-train.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

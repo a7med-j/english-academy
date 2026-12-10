@@ -536,7 +536,7 @@ function authScreen(msg){document.body.classList.add('bare');let mode='in';
 <div class="chips"><button data-m="in" class="${mode==='in'?'on':''}">تسجيل الدخول</button><button data-m="up" class="${mode==='up'?'on':''}">حساب جديد</button></div>
 <form class="card" id="af"><label class="field">البريد الإلكتروني<input id="em" type="email" class="en" autocomplete="email" required></label>
 <label class="field">كلمة المرور<input id="pw" type="password" class="en" autocomplete="${mode==='in'?'current-password':'new-password'}" minlength="6" required></label>
-<p class="sub" style="margin:0 0 8px">${mode==='in'?'تقدر تدخل بنفس حسابك في تطبيق «اختبرني».':'حساب واحد للعائلة، وتضيف فيه كل الطلاب.'}</p>
+${mode==='up'?'<p class="sub" style="margin:0 0 8px">حساب واحد للعائلة، وتضيف فيه كل الطلاب.</p>':''}
 <div id="am">${m||''}</div><div class="row"><button class="go" id="ag">${mode==='in'?'دخول':'إنشاء الحساب'}</button>${mode==='in'?'<button type="button" class="ghost" id="fp">نسيت كلمة المرور؟</button>':''}</div></form>
 <div class="row" style="justify-content:center"><button class="ghost" id="lo">متابعة بدون حساب (يحفظ في هذا الجهاز فقط)</button></div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});

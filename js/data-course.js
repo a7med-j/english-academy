@@ -2,7 +2,7 @@
    W كلمات · G قواعد (rule, E أمثلة, Q أسئلة) · R قراءة (x نص, Q أسئلة) · O جمل للترتيب في درس الكتابة */
 const QF=(q,...o)=>({k:'fill',q,o}),QM=(q,...o)=>({k:'mc',q,o}),QO=w=>({k:'order',w});
 const COURSE=[
-{c:'Pre-A1',ar:'البداية',col:'#f29f05',U:[
+{c:'Pre-A1',ar:'البداية',col:'#b7791f',U:[
  {t:'Hello!',ar:'مرحبًا',e:'👋',
   W:[['hello','مرحبًا','🙋'],['goodbye','مع السلامة','👋'],['name','اسم','🏷️'],['boy','ولد','👦'],['girl','بنت','👧'],['friend','صديق','🤝'],['teacher','معلم','🧑‍🏫'],['school','مدرسة','🏫']],
   G:{t:"I'm… / My name is…",ar:'التعريف بالنفس',rule:'<b>I am</b> = أنا، ونختصرها <b>I\'m</b>.<br>للسؤال عن الاسم: <b>What\'s your name?</b><br>والجواب: <b>My name is Sara.</b> أو <b>I\'m Sara.</b>',

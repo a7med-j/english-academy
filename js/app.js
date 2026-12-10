@@ -92,9 +92,10 @@ function onboarding(isNew){document.body.classList.add('bare');let av=AVS[profil
 <label class="field">عمرك<select id="ag">${Array.from({length:13},(_,i)=>`<option ${i+6===10?'selected':''}>${i+6}</option>`).join('')}</select></label>
 <label class="field">الصف الدراسي<select id="gr">${GRADES.map((g,i)=>`<option value="${i}" ${i===3?'selected':''}>${g}</option>`).join('')}</select></label></div>
 <div class="field">اختر صورتك<div class="avs">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===av?'on':''}" aria-label="صورة ${a}">${a}</button>`).join('')}</div></div>
-<div class="row"><button class="go">التالي: تحديد المستوى ←</button>${profiles.length?'<button type="button" id="cx">إلغاء</button>':''}</div></form>`;
+<div class="row"><button class="go">التالي: تحديد المستوى ←</button>${profiles.length?'<button type="button" id="cx">إلغاء</button>':''}</div></form>${SYNC.on&&!SYNC.uid?'<div class="row" style="justify-content:center"><button class="ghost" id="lin2">☁️ عندك حساب؟ سجّل دخول</button></div>':''}`;
  app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;app.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===b))});
  if($('cx'))$('cx').onclick=()=>go('profile');
+ if($('lin2'))$('lin2').onclick=()=>{localStorage.removeItem('tt4-mode');READY=false;authScreen()};
  $('f').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n)return;
   const p={id:'p'+Date.now().toString(36),n,age:+$('ag').value,grade:+$('gr').value,av,pl:null,course:0,at:today()};
   profiles.push(p);useProfile(p.id);go('level')}}

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أكاديمية Team Together 4</title>
+<title>أكاديمية يزن</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#6b2a85">
 <meta name="claude:search" content="An Arabic-language English learning academy for school pupils. A pupil signs up with name, age and grade, takes an adaptive placement test across vocabulary, grammar, reading and listening, then gets a dashboard with a levelled course (Pre-A1 to B1), practice lessons for the Team Together 4 school book, and a word bank with flashcards, games, stories and a weekly challenge. Like a Duolingo or British Council style course with XP, streaks and certificates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
@@ -29,7 +32,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <style>
 header{background:var(--pur);color:#fff}
 header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;min-height:64px}
-header h1{margin:0;font-size:clamp(20px,4vw,26px);line-height:1.1;font-weight:800;flex:1}
+header h1{margin:0;font-size:clamp(20px,4vw,26px);line-height:1.1;font-weight:800;flex:1;display:flex;align-items:center;gap:10px}
+header h1 img{border-radius:10px;flex:none}
+.logo-hero{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 6px;box-shadow:0 6px 18px #0004}
 #me{display:flex;align-items:center;gap:8px;background:#fff2;border:0;color:#fff;border-radius:99px;padding:4px 12px 4px 6px}
 #me .av{font-size:26px;line-height:1}#me small{display:block;font-size:12px;opacity:.85;line-height:1}
 nav{background:var(--card);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5}
@@ -37,9 +42,9 @@ nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
 nav button{flex:none;border-color:transparent;background:transparent;font-weight:600;padding:6px 12px;font-size:15px}
 nav button.on{background:var(--pur);color:#fff}
 body.bare nav,body.bare #me{display:none}
-@media(max-width:420px){header h1 .en{display:none}}
+
 </style>
-<header><div class="wrap"><h1>أكاديمية <span class="en">Team Together</span></h1><button id="me" aria-label="ملف الطالب"></button></div></header>
+<header><div class="wrap"><h1><img src="img/logo.svg" alt="" width="38" height="38"><span>أكاديمية يزن</span></h1><button id="me" aria-label="ملف الطالب"></button></div></header>
 <nav aria-label="الأقسام"><div class="wrap">
 <button data-go="home">🏠 الرئيسية</button><button data-go="course">🚀 الدورة</button><button data-go="cur">📚 منهجي</button><button data-go="words">🧠 بنك الكلمات</button>
 </div></nav>

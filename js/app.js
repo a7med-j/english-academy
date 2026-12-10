@@ -85,7 +85,7 @@ function resultCard(right,total,o){const p=right/total,s=p>=.9?3:p>=.7?2:p>=.5?1
 
 /* ========== التسجيل ========== */
 function onboarding(isNew){document.body.classList.add('bare');let av=AVS[profiles.length%AVS.length];
- app.innerHTML=`<div class="card hero" style="text-align:center"><p class="big">🎓</p><h2>${profiles.length&&isNew?'طالب جديد':'أهلًا بك في الأكاديمية!'}</h2><p style="margin:0">خلنا نتعرف عليك، وبعدها نحدد مستواك عشان نجهّز لك دورة على مقاسك.</p></div>
+ app.innerHTML=`<div class="card hero" style="text-align:center"><img class="logo-hero" src="img/logo.svg" alt=""><h2 style="color:#fff">${profiles.length&&isNew?'طالب جديد':'أهلًا بك في أكاديمية يزن!'}</h2><p style="margin:0">خلنا نتعرف عليك، وبعدها نحدد مستواك عشان نجهّز لك دورة على مقاسك.</p></div>
 <form class="card" id="f">
 <label class="field">اسمك<input id="nm" maxlength="24" required autocomplete="off"></label>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px">
@@ -200,7 +200,7 @@ function courseHome(L){if(L===undefined){const n=nextCourse();L=n?n.L:P.course}c
 <p class="note" style="margin:8px 0 0">كل وحدة فيها ٦ دروس. تنفتح الوحدة اللي بعدها إذا جبت ٨٠٪ في اختبار الوحدة.</p></div>
 <div class="path">${lv.U.map((un,u)=>{const open=unitOpen(L,u);return `<div class="unit ${open?'':'lock'}"><div class="uh"><span class="node" style="background:${open?lv.col:'var(--mut)'}">${open?un.e:'🔒'}</span><div style="flex:1"><b><span class="en">Unit ${u+1}: ${esc(un.t)}</span></b><small>${esc(un.ar)} · ${esc(un.G.t)}</small></div>${pct(L,u,5)>=80?'<span style="font-size:26px">🏅</span>':''}</div>
 <div class="dots">${LESSONS.map((ls,i)=>{const op=lessonOpen(L,u,i),dn=lessonDone(L,u,i),v=pr[ck(L,u,i)];const isNow=op&&!dn;return `<button data-go="c${L}-${u}-${i}" class="${dn?'done':isNow?'now':''}" ${op?'':'aria-disabled="true"'}><span class="ic">${op?ls[1]:'🔒'}</span>${ls[2]}${v?`<small>${v.p}%</small>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
-${levelDone(L)?`<div class="card cert"><p style="margin:0">🎓 شهادة إتمام</p><h3>${esc(P.n)}</h3><p style="margin:0">أتم بنجاح مستوى <b class="en">${lv.c}</b> (${lv.ar}) في أكاديمية <span class="en">Team Together</span></p><p class="sub" style="margin:6px 0 0">${today()}</p>${L+1<COURSE.length?`<div class="row" style="justify-content:center"><button class="go" data-l="${L+1}">انتقل لمستوى ${COURSE[L+1].c} ←</button></div>`:''}</div>`:''}`;
+${levelDone(L)?`<div class="card cert"><img src="img/logo.svg" alt="" width="64" height="64" style="border-radius:16px"><p style="margin:0">🎓 شهادة إتمام</p><h3>${esc(P.n)}</h3><p style="margin:0">أتم بنجاح مستوى <b class="en">${lv.c}</b> (${lv.ar}) في أكاديمية يزن</p><p class="sub" style="margin:6px 0 0">${today()}</p>${L+1<COURSE.length?`<div class="row" style="justify-content:center"><button class="go" data-l="${L+1}">انتقل لمستوى ${COURSE[L+1].c} ←</button></div>`:''}</div>`:''}`;
  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(levelOpen(i)){location.hash='course-'+i}});
  app.querySelectorAll('.dots [data-go]').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-disabled')!=='true')go(b.dataset.go)})}
 
@@ -484,7 +484,7 @@ function weekly(){scrollTo(0,0);const rank=profiles.map(p=>({...p,s:weekPts(p.id
 <div class="row"><button id="pp">👥 الطلاب / إضافة طالب</button></div>
 <div class="card" style="margin-top:14px"><h4>📤 تنافسون من أجهزة مختلفة؟</h4>انسخ نتيجتك وأرسلها في قروب العائلة.<div class="row"><button class="go" id="cp">📋 انسخ نتيجتي</button></div><div id="cpo"></div></div>`;
  $('bk').onclick=wordsHome;$('pp').onclick=()=>go('profile');
- $('cp').onclick=async e=>{const t=`🏆 تحدي الأسبوع – أكاديمية Team Together\n${P.n}: ${weekPts(cur)} XP · 🔥 ${streakNow()} يوم متتالي\nمستواي: ${P.pl?PL_NAMES[Math.max(0,P.pl.r)]:'—'} · حفظت ${learned()} كلمة 🧠`;
+ $('cp').onclick=async e=>{const t=`🏆 تحدي الأسبوع – أكاديمية يزن\n${P.n}: ${weekPts(cur)} XP · 🔥 ${streakNow()} يوم متتالي\nمستواي: ${P.pl?PL_NAMES[Math.max(0,P.pl.r)]:'—'} · حفظت ${learned()} كلمة 🧠`;
   try{await navigator.clipboard.writeText(t);e.target.textContent='✓ انسخت! الصقها في الواتساب'}catch(err){$('cpo').innerHTML=`<div class="fb ok" style="white-space:pre-line">${esc(t)}</div>انسخ النص من فوق`}}}
 
 /* ========== التنقل ========== */
@@ -532,7 +532,7 @@ async function syncDown(user){SYNC.uid=user.uid;SYNC.email=user.email||'';const 
  else{Object.keys(localStorage).filter(k=>/^tt4-/.test(k)&&k!=='tt4-mode').forEach(k=>SYNC.dirty.add(k));SYNC.dirty.add('tt4-profiles');await flush()}
  reloadState();setSyncState('ok')}
 function authScreen(msg){document.body.classList.add('bare');let mode='in';
- const draw=m=>{app.innerHTML=`<div class="card hero" style="text-align:center"><p class="big">🎓</p><h2 style="color:#fff">أكاديمية الإنجليزي</h2><p style="margin:0">سجّل دخولك عشان ينحفظ تقدّم الطلاب أونلاين، ويكملون من أي جهاز.</p></div>
+ const draw=m=>{app.innerHTML=`<div class="card hero" style="text-align:center"><img class="logo-hero" src="img/logo.svg" alt=""><h2 style="color:#fff">أكاديمية يزن</h2></div>
 <div class="chips"><button data-m="in" class="${mode==='in'?'on':''}">تسجيل الدخول</button><button data-m="up" class="${mode==='up'?'on':''}">حساب جديد</button></div>
 <form class="card" id="af"><label class="field">البريد الإلكتروني<input id="em" type="email" class="en" autocomplete="email" required></label>
 <label class="field">كلمة المرور<input id="pw" type="password" class="en" autocomplete="${mode==='in'?'current-password':'new-password'}" minlength="6" required></label>
